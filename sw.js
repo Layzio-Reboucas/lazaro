@@ -1,5 +1,5 @@
-// LÁZARO — versão 20261206-1230
-const CACHE='oak-20261206-1230';
+// LÁZARO — versão 20261206-1239
+const CACHE='oak-20261206-1239';
 const ARQ=['./','index.html','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('oak-')&&k!==CACHE&&k!=='oak-mapa').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
